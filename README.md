@@ -1,929 +1,429 @@
 # B2B Distribution Pricing & Profitability Engine: Landed Cost, Cost-to-Serve & Wholesale Margin Excel Model
+
 <img width="1920" height="790" alt="image" src="https://github.com/user-attachments/assets/b608987f-c43c-4b99-b5f0-807f5ef96257" />
 
-**A cross-border B2B wholesale pricing calculator, landed cost simulator, and multi-country profitability modeling template for international distributors and commercial finance teams.**
-
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-![Platform: Browser + Excel](https://img.shields.io/badge/Platform-Browser%20%2B%20Excel-2563EB)
+![Format: Excel Workbook + Browser Trial](https://img.shields.io/badge/Format-Excel%20Workbook%20%2B%20Browser%20Trial-2563EB)
 ![Tool Type: Pricing & Financial Model](https://img.shields.io/badge/Tool-Pricing%20%26%20Financial%20Model-0F766E)
 
-**The B2B Distribution Pricing & Profitability Engine is a free browser-based calculator and reusable Excel financial model designed for cross-border wholesalers, importers, and B2B distributors. It transforms raw supplier FOB quotes into SKU-level landed costs, customer cost-to-serve (CTS) metrics, pocket margin price waterfalls, multi-echelon fulfillment comparisons, and working-capital cash flow forecasts—preventing margin erosion from unpriced freight, duties, payment terms, and FX volatility.**
+A **Cross-Border B2B Wholesale Pricing Calculator, SKU Landed Cost Model, and Multi-Country Profitability Excel Workbook (`.xlsx`)** built for international distributors, importers, regional wholesalers, commercial finance teams, and Fractional CFOs. It transforms supplier FOB quotes into **SKU-level landed costs**, **order-level Cost-to-Serve (CTS)**, **contribution-margin price waterfalls**, **minimum acceptable floor prices**, **multi-echelon fulfillment comparisons**, **inventory replenishment targets**, and **multi-currency country P&Ls with working-capital financing checks** inside one structured offline workbook.
 
-> **Access the Interactive Pricing Simulator or Download the Excel Model**
->
-> - **[🌐 Launch the Free Web-Based B2B Landed Cost & Pricing Calculator](https://hyvoid.github.io/b2b-pricing-landed-cost-excel-model/)** — Run instant cross-border margin simulations in your browser with zero installation or signup.
-> - **[📥 Download the Reusable B2B Distribution Pricing & Profitability Excel Workbook (.xlsx)](https://theseusworkshop.com/l/mzjxa?utm_source=github&utm_medium=GitHub%20README)** — Get the full offline spreadsheet model for custom SKU catalogs, persistent financial auditing, and executive pricing reviews.
->
+**Try the workflow:** [Open the Interactive Browser Trial Experience](https://hyvoid.github.io/b2b-pricing-landed-cost-excel-model/) — Explore a representative cross-border landed-cost and wholesale margin workflow in your browser to see how freight, duties, concessions, and margins interact. This browser trial demonstrates the problem-solving process; it does not include the full 16-worksheet Excel architecture, multi-country financial model, logistics crossover simulation, or clean customer-facing price list generator.
 
-
-
-## Questions, Feedback & Product Updates
-
-This toolkit is designed around practical cross-border b2b landed cost, price waterfalls, cost-to-serve and fx-sensitive margin workflows. Feedback helps identify unclear assumptions, missing scenarios, calculation issues, and improvements to the decision process.
-
-- **Questions & workflow fit:** [Ask about SKU landed-cost build-up, import duties and logistics allocation, price waterfall, minimum acceptable price, customer cost-to-serve, MOQ, rebates, payment-term financing, fulfillment model, FX sensitivity, or country P&L](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/questions).
-- **Ideas & improvements:** [Suggest additional landed-cost components, customer concession types, pricing guardrails, fulfillment comparisons, country assumptions, or profitability reports](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/ideas).
-- **Report a technical problem:** [Open the b2b-pricing-landed-cost-excel-model issue form](https://github.com/HyVoid/b2b-pricing-landed-cost-excel-model/issues/new?template=bug-report.yml).
-- **Product updates:** [Follow maintenance and improvement notes](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/product-updates).
-
-Do not post supplier quotations, customer price lists, customer identities, customs declarations, commercial contracts, bank data, tax identifiers, or proprietary country-level margins. Use fictional SKUs, countries, rates, and deal figures.
-Use the smallest reproducible example possible. Include the relevant worksheet, input field, date or scenario, and expected versus actual result. Browser demos and spreadsheet previews should be described separately from the downloadable Excel workbook when reporting an environment-specific issue.
+**Use the Excel workbench:** [Get the B2B Distribution Pricing & Profitability Excel Workbook (`.xlsx`)](https://theseusworkshop.com/l/mzjxa?utm_source=github&utm_medium=GitHub%20README) — Run the full offline pricing and financial model on your own SKU catalog, tariff schedules, credit terms, and regional markets while keeping sensitive commercial margins private in your own files.
 
 ---
 
-## Core Commercial & Financial Tracking Capabilities: Pain-Point to Solution Mapping
+## Browser Demo vs. Excel Workbook at a Glance
 
-For commercial analysts and wholesale operators searching for a reliable **landed cost spreadsheet** or **B2B margin waterfall template**, this framework bridges the gap between gross invoice markups and true realized net profitability:
+The **Browser Demo** (hosted via GitHub Pages) is a lightweight trial experience designed to walk through how FOB costs, import charges, and margin guardrails shape B2B pricing before you adopt the spreadsheet. The **Excel Workbook (`.xlsx`)** is the complete offline decision system spanning **16 interconnected business worksheets** across six functional modules (`01_Control Panel` through `16_Customer Price Lists`).
 
-| Cross-Border Distribution Pain Point | High-Frequency Search Intent / Module | How This Financial & Pricing Engine Solves It |
+| Capability / Component | Browser Demo (Trial Experience) | Excel Workbook (`.xlsx`) |
+| :--- | :---: | :---: |
+| **Best For** | Exploring the core landed-cost and B2B margin waterfall logic on illustrative inputs | Running ongoing multi-country B2B pricing governance, deal reviews, and working-capital modeling locally |
+| **Access & Format** | Free browser walkthrough (no installation or signup required) | Local Microsoft Excel `.xlsx` workbook (available via [Theseus Workshop](https://theseusworkshop.com/l/mzjxa?utm_source=github&utm_medium=GitHub%20README)) |
+| **Privacy & Offline Use** | Runs in a web browser; use synthetic test figures only | Runs fully offline on your local drive; supplier FOB quotes, tariffs, and margins stay in your own files |
+| **Save & Quarterly Price Book Archiving** | Session-based trial only | Save unlimited local copies for quarterly price books, deal scenarios, and board reviews |
+| **Master Data & Multi-Country FX / Tax Rules** | Representative sample settings | Dedicated `01_Control Panel`, `02_Product Master`, `03_Country Master` (4 markets), and `04_Cost Inputs` tables |
+| **SKU Landed Cost & Tax Separation** | Representative build-up preview | Full `06_Landed Cost Engine` computing CIF, non-recoverable duties, port/drayage, and separate recoverable VAT references |
+| **Order-Level Cost-to-Serve & Deal Matrix** | Simplified margin view | Dedicated `07_Cost-to-Serve Engine`, `08_Pricing Engine`, `09_Pricing Matrix`, and `10_MOQ & Order Policy` with approval alerts |
+| **Logistics Crossover & Safety Stock / ROP** | — | Dedicated `11_Logistics Scenarios` (RDC vs. Local Warehouse vs. Direct) and `12_Inventory & Purchasing` |
+| **Multi-Country P&L, NWC & Sensitivity** | — | Dedicated `13_Financial Model` (country & consolidated P&L, NWC, financing gaps) and `14_Sensitivity` shocks |
+| **Executive Dashboard & Customer Price Lists** | Basic visual output | Dedicated `15_Decision Dashboard` plus `16_Customer Price Lists` exposing client quotes without internal cost/margin data |
+| **Formula Transparency & Macro-Free Design** | Fixed web interface | Inspectable native modern Excel formulas (`LET`, `XLOOKUP`, `FILTER`, `UNIQUE`, `SORT`, `SWITCH`, `HSTACK`); zero VBA macros |
+
+*Note: Current pricing, licensing, and delivery details for the Excel workbook are listed on the [official product page](https://theseusworkshop.com/l/mzjxa?utm_source=github&utm_medium=GitHub%20README).*
+
+---
+
+## What It Helps You Track
+
+Cross-border wholesale deals routinely look profitable on top-line markup while losing money after freight, non-recoverable duties, extended credit terms, and last-mile delivery. This workbook connects procurement, logistics, pricing, and finance to solve six recurring commercial blind spots:
+
+| User Question / Distribution Pain Point | What the Workbook Handles | Result or Decision Supported |
 | :--- | :--- | :--- |
-| **Hidden Import & Logistics Costs Erode Gross Margin** | **SKU-Level Landed Cost & Import Duty Calculator** | Separates supplier FOB/EXW purchase prices from ocean/air freight, marine insurance, non-recoverable import tariffs, customs brokerage fees, and local drayage by country. |
-| **Sales Reps Over-Discount Below Profitable Floors** | **B2B Price Waterfall & Floor Price Guardrail Model** | Establishes clear commercial tiers—comparing Standard List Price, Target Selling Price, and Minimum Acceptable Price (MAP) based on hard contribution-margin floors. |
-| **Unpriced Customer Concessions Destroy Deal Economics** | **Customer Cost-to-Serve (CTS) & Pocket Margin Analyzer** | Quantifies how small order sizes (MOQ violations), extended net payment terms (DSO financing cost), rebates, and last-mile delivery eat into net realized contribution margin. |
-| **Suboptimal Warehouse & Shipping Network Design** | **Multi-Echelon Fulfillment & Logistics Crossover Model** | Compares unit economics across a Regional Distribution Center (RDC), country-level bonded/local warehouses, and direct drop-shipping to find volume crossover points. |
-| **Excess Working Capital Trapped in Slow-Moving Stock** | **Inventory Replenishment, Safety Stock & Cash Cycle Tracker** | Links demand forecasts, supplier lead times, safety stock buffers, Reorder Points (ROP), and Economic Order Quantities (EOQ) directly to cash-tie-up and working-capital exposure. |
-| **FX Volatility & Local Borrowing Rates Distort Regional P&L** | **Multi-Currency Country P&L & FX Sensitivity Model** | Consolidates revenue, COGS, contribution margin, local WACC/financing costs, and currency translation across four Central American markets into one unified reporting currency. |
+| **What does each SKU actually cost once imported into each country?** | Builds up `06_Landed Cost Engine` from FOB price, container freight allocation, marine insurance, non-recoverable import duties, and port/drayage while tracking recoverable VAT separately. | Replaces naive FOB markups with a verified **Unit Landed Cost** in both USD and local currency per market. |
+| **How do small orders, Net 90 terms, and free delivery erode real deal margin?** | Quantifies storage, handling, last-mile delivery, AR/working-capital financing, and bad-debt allowances inside `07_Cost-to-Serve Engine`. | Establishes **Total Delivered Cost** and true transaction-level **Pocket Contribution Margin**. |
+| **Where should we set list prices, target prices, and walk-away floor prices?** | Translates delivered cost, required target/floor margins, and country risk uplifts into commercial price tiers (`08_Pricing Engine`) and evaluates combined concessions (`09_Pricing Matrix`). | Enforces hard **Floor Price (MAP)** boundaries, maximum discount limits, and automated approval escalation flags. |
+| **What minimum order quantities and free-delivery thresholds protect margin?** | Links fixed drop/order fees, unit margin contribution, and carton pack multiples inside `10_MOQ & Order Policy`. | Sets defensible **Customer Economic MOQs**, minimum order values, and free-delivery thresholds. |
+| **Should we serve a market from a Regional Hub, local warehouse, or direct shipment?** | Evaluates fixed warehouse costs vs. variable transport/fulfillment savings (`11_Logistics Scenarios`) alongside safety stock and ROP (`12_Inventory & Purchasing`). | Identifies volume **logistics crossover points** and aligns replenishment targets with supplier MOQs and shelf life. |
+| **Does profitable regional growth create a cash financing gap or FX exposure?** | Consolidates country P&Ls, Net Working Capital ($\text{AR} + \text{Inventory} - \text{AP}$), and downside shocks (demand, freight/discount, FX) across `13_Financial Model` and `14_Sensitivity`. | Exposes liquidity shortfalls and margin sensitivity before committing to multi-country expansion or credit extensions. |
 
 ---
 
-## Step-by-Step Tutorial: How to Build Defensible B2B Pricing & Run Profitability Scenarios
+## Quick Start Workflow
 
-The financial model operates on a repeatable 4-step commercial governance loop: configure macroeconomic guardrails, maintain SKU and country master data, stress-test customer deal economics, and audit consolidated cash flow.
+The workbook runs on a repeatable commercial governance loop—**Master Assumptions -> Landed Cost & CTS -> Pricing Guardrails -> Logistics, Inventory & Financial Review**—in four structured steps:
 
-### Step 1: Configure Global Commercial Guardrails & WACC Parameters
-**Action:** Set your baseline financial targets and risk thresholds in the Parameters module.
-Define your active demand scenario, base reporting currency (e.g., USD), target and floor contribution margin percentages, Weighted Average Cost of Capital (WACC), target cycle service levels, discount escalation thresholds, and inventory days-on-hand (DOH) warning triggers.
+### Step 1: Configure Commercial Guardrails & Master Data (`01`–`04`)
+Open `01_Control Panel` to set your active demand scenario (`Base`, `High`, or `Low`), reporting currency, WACC, target and floor contribution margins, discount approval limits, and service-level settings. Populate `02_Product Master` (SKU specs, carton volume/weight, FOB price, supplier MOQ, shelf life), `03_Country Master` (FX rates, duty rates, VAT recoverability, local financing rates, country margin uplifts), and `04_Cost Inputs` (freight, insurance, storage, handling, delivery, commission, and bad-debt drivers).
 
-### Step 2: Populate SKU Master Data, Import Tariffs, and Country Tax Inputs
-**Action:** Input supplier catalogs, dimensional weight specs, and country-specific trade rules.
-Enter SKU supplier quotes, pallet/container packaging specs, country-specific FX exchange rates, HS code import duty rates, VAT/GST recoverability rules, local short-term borrowing rates, and warehouse handling fees. Refresh these inputs whenever freight forwarder quotes or central bank rates shift.
+### Step 2: Model Demand, Landed Cost & Cost-to-Serve (`05`–`07`)
+Enter country-SKU weekly demand, scenario adjustments, typical order sizes, and customer payment terms in `05_Demand & Orders`. Review the automatically generated CIF values, import duties, landed costs, and separate VAT references in `06_Landed Cost Engine`, followed by order-level storage, delivery, financing, and total delivered costs in `07_Cost-to-Serve Engine`.
 
-### Step 3: Calculate Landed Cost, Cost-to-Serve, and Customer Deal Floors
-**Action:** Run the pricing engine to evaluate proposed customer quotes before signing commercial contracts.
-Review fully burdened landed cost and order-level cost-to-serve prior to setting prices. Benchmark proposed sales discounts, order quantities, credit terms (e.g., Net 30 vs. Net 90), and freight terms (CIF/DDP) against minimum margin guardrails and minimum order quantity (MOQ) policies.
+### Step 3: Set Price Boundaries, Test Concessions & Enforce MOQ Policies (`08`–`10`)
+Inspect calculated **Floor Price**, **Target Price**, **List Price**, and **Maximum Allowable Discount** in `08_Pricing Engine`. Test proposed customer packages—combining volume discounts, payment terms (`0`, `30`, `60`, or `90` days), and delivery terms (`Delivered` vs. `ExWorks`)—inside `09_Pricing Matrix` to check approval status (`Within policy`, `Approval required`, or `Below minimum margin`), and review carton-rounded order floors in `10_MOQ & Order Policy`.
 
-### Step 4: Stress-Test Multi-Country P&L and Transition to the Reusable Excel Workbook
-**Action:** Audit consolidated profitability, working-capital financing gaps, and macroeconomic sensitivity.
-Inspect country-by-country operating profit, cash conversion cycle (CCC) pressure, and margin sensitivity to container freight spikes, demand drops, or local currency devaluations to flag commercial terms requiring executive escalation.
+### Step 4: Evaluate Fulfillment, Country P&L, Sensitivity & Export Client Quotes (`11`–`16`)
+Compare fulfillment structures in `11_Logistics Scenarios`, review safety stock and reorder points in `12_Inventory & Purchasing`, and audit country/consolidated P&Ls, Net Working Capital, and freight/FX/demand downside shocks in `13_Financial Model` and `14_Sensitivity`. Present management alerts via `15_Decision Dashboard` and generate sanitized customer-facing price lists from `16_Customer Price Lists` without exposing internal FOB costs or margins.
 
-> **Ready to move from browser scenario testing to repeatable enterprise price governance?**  
-> Once you validate the methodology in the web app, **[Download the Full B2B Distribution Pricing & Profitability Excel Model (.xlsx)](https://theseusworkshop.com/l/mzjxa?utm_source=github&utm_medium=GitHub%20README)** to plug in your proprietary SKU catalog, save historical deal quotes, and run offline quarterly price book updates in Microsoft Excel.
+> **Browser Demo vs. Full Excel Scope:** You can test a simplified version of the landed-cost and margin waterfall logic in the [Interactive Browser Trial Experience](https://hyvoid.github.io/b2b-pricing-landed-cost-excel-model/). Full 16-worksheet multi-country modeling, concession approval matrices, logistics crossover simulations, working-capital P&Ls, sensitivity tables, and sanitized customer price lists require the [Excel Workbook (`.xlsx`)](https://theseusworkshop.com/l/mzjxa?utm_source=github&utm_medium=GitHub%20README).
 
 ---
 
-## Why Use a Dedicated Landed Cost & Cost-to-Serve Model Instead of Basic Markup Pricing?
+## The Business Logic & Methodology
 
-In **cross-border B2B wholesale distribution**, product pricing often looks profitable on paper when commercial teams rely on a simple **supplier purchase price plus standard percentage markup**. The financial leakage only surfaces after the inventory moves through the physical supply chain and credit cycle.
+### The Industry Logic Behind Cross-Border B2B Distribution Pricing (and 4 Costly Blind Spots)
 
-Between the factory gate and final cash collection, a single SKU absorbs **international ocean/air freight, cargo insurance, non-recoverable import duties, port demurrage, customs clearance, inland haulage, bonded warehousing, pick-and-pack labor, last-mile delivery, sales commissions, and accounts receivable (AR) financing costs**. Operating across multiple countries adds diverging FX rates, VAT structures, local working-capital borrowing costs, and sovereign credit risks.
+> **Core Principle:** Cross-border distribution is a connected commercial system, not a simple FOB markup exercise. True deal economics can only be judged when **import landed cost**, **order-specific Cost-to-Serve**, **combined customer concessions**, and **working-capital financing requirements** are evaluated together before quotes are approved.
 
-When freight tables, customs tariffs, and sales quotes live in disconnected spreadsheets, a sales representative sees a healthy **40% gross margin**, while the company actually loses money at the **net pocket margin** level due to an unpriced combination of volume discounts, Net 90 payment terms, and LTL (Less-Than-Truckload) delivery to a remote buyer.
+International wholesalers and importers repeatedly leak margin or face cash crunches because of four structural blind spots:
 
-This **B2B Distribution Pricing & Profitability Engine** replaces rule-of-thumb markups with **productized commercial reasoning**:
-1. It builds up true **SKU-level landed cost** by destination market and fulfillment pathway.
-2. It layers on **order-specific cost-to-serve (CTS)**, including logistics handling and the time-value financing cost of extended customer credit terms.
-3. It enforces hard **contribution-margin floors** via a transparent price waterfall before discounts are approved.
-4. It connects commercial pricing decisions directly to **inventory replenishment math (ROP/safety stock)** and **multi-country working-capital cash requirements**.
+#### 1. The "Positive FOB Markup" Blind Spot
+- **What happens in practice:** *Illustrative example:* A commercial team buys an item at $\$10.00$ FOB and approves a $\$16.00$ selling price because a $\$6.00$ spread looks healthy on paper.
+- **Why the common approach fails:** FOB is a factory-gate procurement price, not a delivered cost. Once $\$3.00$ in ocean freight, marine insurance, non-recoverable import duty, and port/drayage (raising landed cost to $\$13.00$) plus $\$2.00$ in storage, delivery, and credit financing are included, total delivered cost reaches $\$15.00$—leaving just $\$1.00$ in contribution before unmodeled overhead.
+- **The consequence:** Sales teams celebrate high top-line gross markups while fulfilling orders at razor-thin or negative realized pocket margins.
+- **How this workbook addresses it:** `06_Landed Cost Engine` and `07_Cost-to-Serve Engine` build up full delivered cost per SKU and market before `08_Pricing Engine` computes selling-price-based floor and target prices:
+  $$P_{\text{floor}} = \frac{\text{Unit Delivered Cost}}{1 - \text{Required Floor Margin}}, \qquad P_{\text{target}} = \frac{\text{Unit Delivered Cost}}{1 - \text{Required Target Margin}}$$
 
-The goal is not to replace your accounting ERP or WMS. It is to expose the true unit economics of cross-border commercial decisions *before* binding quotes and supply commitments are signed.
+#### 2. The "Isolated Concession Stacking" Blind Spot
+- **What happens in practice:** A sales rep grants a customer a volume discount, extends payment from Net 30 to Net 90, and keeps free delivered shipping—justifying each concession separately.
+- **Why the common approach fails:** Commercial concessions compound across revenue, logistics cost, and working-capital financing. Even when the discounted invoice price sits above the standard-term floor price, extended DSO financing and LTL delivery fees can push realized net margin below the company's floor.
+- **The consequence:** Margin leaks silently through unpriced credit and delivery terms that never trigger standard discount warnings.
+- **How this workbook addresses it:** `09_Pricing Matrix` evaluates effective net invoice price, payment-term financing exposure, and delivery terms together against `01_Control Panel` margin floors and discount escalation limits.
 
----
+#### 3. The "Profitable P&L, Empty Bank Account" Blind Spot (Liquidity vs. Operating Profit)
+- **What happens in practice:** Management expands rapidly across regional markets because projected country P&Ls show strong positive operating EBIT.
+- **Why the common approach fails:** Operating profit does not measure cash timing. Scaling cross-border distribution ties up cash in long-lead safety stock and 60-to-90-day customer receivables well before collections arrive.
+- **The consequence:** Growing businesses hit severe working-capital financing gaps even while reporting accounting profits.
+- **How this workbook addresses it:** `13_Financial Model` evaluates country and consolidated P&Ls alongside Net Working Capital ($\text{NWC} = \text{Accounts Receivable} + \text{Inventory} - \text{Accounts Payable}$) and funding capacity, while `14_Sensitivity` stress-tests demand drops, freight/discount shocks, and FX depreciation.
 
-## Traditional Cost-Plus Markup Spreadsheets vs. Integrated B2B Price Waterfall Modeling
+#### 4. The "Gut-Feel Logistics & Tax Mixing" Blind Spot
+- **What happens in practice:** Teams decide between a Regional Distribution Center (RDC), local country warehouses, or direct shipment by intuition—or lump recoverable VAT into unit cost alongside non-recoverable import duties.
+- **Why the common approach fails:** Fixed local warehousing only beats centralized or direct shipping above a concrete volume crossover point ($Q^* = \Delta F / S$), and treating recoverable VAT as permanent COGS distorts cross-country price competitiveness.
+- **The consequence:** Distributors either overpay for underutilized local warehouses or overprice products in high-VAT markets.
+- **How this workbook addresses it:** `06_Landed Cost Engine` separates non-recoverable import duties from recoverable VAT references, while `11_Logistics Scenarios` models fixed-vs.-variable crossover volumes directly.
 
-| Commercial & Financial Dimension | Without This Tool (Static Cost-Plus Markup Sheets) | With This Tool (Integrated Landed Cost & Price Waterfall Engine) |
+### Why Understanding Full-Cost B2B Pricing Is Easy — But Applying It Yourself Breaks Down
+
+Individually, calculating CIF value, target margin, or net working capital is straightforward arithmetic. Maintaining them accurately across multiple countries, SKUs, and concession combinations in a homemade spreadsheet breaks down because six operational layers constantly interact:
+
+| Interacting Factor | What Goes Wrong in a DIY Spreadsheet / Manual Process | How This Workbook Handles It |
 | :--- | :--- | :--- |
-| **Delivered Unit Cost Accuracy** | **Naive FOB Markup:** Pricing relies on factory purchase cost plus a flat markup, ignoring ocean freight surges, HS tariff rates, port handling, and warehouse storage. | **Granular Landed Cost Build-Up:** Explicitly itemizes product acquisition, international freight, marine insurance, customs duties, and local fulfillment per SKU and country. |
-| **Discount & Concession Governance** | **Uncontrolled Margin Leakage:** Sales reps stack invoice discounts, free shipping, and extended credit terms without seeing the cumulative impact on net pocket margin. | **Enforced Contribution Margin Floors:** Evaluates net invoice realization against Target Price, Minimum Acceptable Price (MAP), and management escalation thresholds. |
-| **Multi-Country Performance Benchmarking** | **Distorted Regional Margins:** Comparing headline gross margins across countries fails to account for local currency depreciation, differing duty regimes, and local interest rates. | **FX-Adjusted Consolidated P&L:** Normalizes country-specific tariffs, VAT treatment, and local WACC financing costs into a unified reporting currency for apples-to-apples comparison. |
-| **Fulfillment & Warehouse Network Strategy** | **Static Logistics Routing:** Choosing between a regional hub, local country warehouses, or direct shipping is done by gut feel rather than volume-based unit economics. | **Dynamic Logistics Crossover Modeling:** Simulates cost structures across Central Hub, Local Warehouse, and Direct Drop-Ship models to identify volume break-even points. |
-| **Inventory & Working-Capital Alignment** | **Siloed Purchasing & Finance:** Inventory planners order stock based on rough averages, trapping excess cash in safety stock without visibility into balance-sheet financing costs. | **Integrated ROP, Safety Stock & Cash Modeling:** Connects lead times, demand variability, service levels, and supplier MOQs directly to working-capital cash requirements. |
-| **Profitability vs. Cash Flow Reality** | **Accrual Profit Illusion:** P&L statements show positive accounting operating profit while the business suffers severe cash crunches from slow inventory turns and long DSO receivables. | **Working-Capital-Adjusted Deal Economics:** Deduces the financing cost of inventory holding and customer credit terms directly from transaction-level contribution margins. |
+| **Multi-Country FX, Duties & Tax Rules** | Hard-coding exchange rates, duty rates, and VAT logic per tab causes inconsistent currency conversions and misclassified VAT across borders. | Centralizes country codes (`GT`, `SV`, `HN`, `NI`), FX rates (local currency per USD), duty rates, VAT recoverability flags, and local borrowing rates in `03_Country Master` using `XLOOKUP`. |
+| **Container Utilization & Freight Allocation** | Dividing a container freight quote by arbitrary flat percentages hides how bulky vs. compact SKUs consume FEU volume (`Unit_CBM`). | Calculates estimated container capacity (`INT(FEU_CBM / Unit_CBM)`) in `02_Product Master` and allocates FEU ocean freight dynamically in `06_Landed Cost Engine`. |
+| **Combined Discount, Credit & Delivery Concessions** | Reviewing invoice discounts separately from Net 60/90 financing and drop-delivery fees lets below-floor deals slip through unflagged. | Evaluates effective net price, delivery method, and payment-term financing together in `09_Pricing Matrix` with automated `IFS()` approval status flags. |
+| **Carton-Rounded Economic MOQs** | Setting arbitrary order minimums ignores fixed delivery drop fees and master carton pack sizes, creating unprofitable small orders. | Computes break-even units from fixed drop fees and unit margin contribution in `10_MOQ & Order Policy`, rounding up via `CEILING()` to full carton multiples. |
+| **Synchronizing Demand Scenarios Across 16 Sheets** | Testing a $-20\%$ downside demand shock across landed cost, logistics crossover, safety stock, and country P&L manually requires editing dozens of linked tabs. | Uses a central `SWITCH()` scenario selector (`Base` / `High` / `Low`) in `01_Control Panel` and `05_Demand & Orders` cascading through `13_Financial Model` and `14_Sensitivity`. |
+| **Exposing Internal Costs in Client Quotes** | Sending a working pricing sheet—or copying cells manually into a quote—risks leaking factory FOB costs, import duties, or internal margin targets to customers. | Isolates external communication inside `16_Customer Price Lists`, exposing only product specs, order quantities, price tiers, and commercial notes. |
+
+### Traditional Cost-Plus Markup Spreadsheets vs. This Workbook
+
+Experienced commercial finance analysts can build custom pricing models from scratch given enough setup time. The practical difference is how consistently cost build-ups, concession guardrails, fulfillment economics, and liquidity checks stay linked:
+
+| Real-World Challenge | Common DIY / Static Markup Spreadsheet | How This Workbook Handles It |
+| :--- | :--- | :--- |
+| **Delivered Unit Cost Accuracy** | Applies a flat markup over supplier FOB price while freight quotes, tariffs, and warehouse storage sit in separate files. | Builds granular per-country Landed Cost (`06`) and Cost-to-Serve (`07`) before setting commercial prices (`08`). |
+| **Discount & Concession Governance** | Sales reps stack discounts, extended net terms, and free delivery without real-time floor visibility. | Enforces target/floor prices, maximum discount allowances, and explicit approval flags inside `09_Pricing Matrix`. |
+| **Multi-Country P&L & Cash Reality** | Evaluates regional sales on headline gross margin while overlooking local WACC financing, FX swings, and working-capital tie-up. | Connects SKU pricing directly to country/consolidated P&L, NWC, financing gaps (`13_Financial Model`), and multi-factor stress tests (`14_Sensitivity`). |
+| **Operational & Customer Handoff** | Separate ad-hoc spreadsheets for purchasing ROPs, warehouse routing, and customer price sheets that quickly drift out of sync. | Integrates logistics crossovers (`11`), safety stock/ROP (`12`), executive alerts (`15`), and sanitized client quotes (`16`) in one workbook—while leaving statutory customs compliance, live ERP execution, and final commercial sign-off under your team's control. |
 
 ---
 
-## Ideal Users, Commercial Roles, and Wholesale Industry Use Cases
+## Who Uses It & Supported Scenarios
 
-### Who This Is For (Role-to-Workflow Mapping)
+### Intended Users
 
-- **B2B Pricing Managers & Commercial Directors** searching for a **B2B price waterfall and discount approval Excel template** to set defensible list prices, target prices, and walk-away floor prices across multi-country sales teams.
-- **Importers, Regional Wholesalers & Trading Company Owners** needing an **import landed cost and tariff calculator spreadsheet** to accurately price container and pallet shipments across borders without losing margin to customs duties and freight volatility.
-- **Commercial Finance, FP&A Analysts & Controllers** looking for a **cost-to-serve (CTS) and customer profitability financial model** to audit how payment terms (DSO), order sizes, and logistics concessions impact net operating profit and working capital.
-- **Supply Chain Planners & Logistics Managers** requiring a **multi-echelon fulfillment and inventory replenishment model** to evaluate regional distribution hubs vs. local warehousing and calculate safety stock cash exposure.
-- **Fractional CFOs & Pricing Consultants** building a **reusable, audit-ready B2B distribution decision support system** for small-to-midsize enterprise (SME) wholesale clients lacking enterprise CPQ or pricing software.
+- **B2B Pricing Managers & Commercial Directors:** Establish defensible list, target, and walk-away floor prices across multi-country sales teams with explicit concession approval rules.
+- **Importers, Regional Wholesalers & Trading Company Owners:** Price container and pallet shipments across borders accurately while accounting for ocean freight, marine insurance, import duties, and FX volatility.
+- **Commercial Finance, FP&A Analysts & Controllers:** Audit how order sizes, Net 30/60/90 credit terms, and delivery concessions affect realized pocket margin, country EBIT, and Net Working Capital.
+- **Supply Chain Planners & Logistics Managers:** Evaluate regional hub vs. local warehouse vs. direct shipping crossover volumes alongside statistical safety stock and reorder points.
+- **Fractional CFOs & Pricing Consultants:** Deploy a repeatable, auditable B2B distribution pricing and financial model for wholesale SME clients without enterprise CPQ software overhead.
 
-### Target Distribution Sectors & Cross-Border Use Cases
+### Supported Sectors & Scenarios
 
-This financial modeling framework is purpose-built for **multi-country B2B distribution, import/export trading, and regional wholesale operations** (modeled natively with a 4-market Central American regional case study, adaptable to any multi-country corridor):
+Modeled natively around a 4-market Central American regional corridor (`GT`, `SV`, `HN`, `NI`) and adaptable to any multi-country distribution footprint across:
 - **Industrial Supplies, MRO, Hardware & Building Materials Distributors**
-- **Cross-Border Consumer Goods (FMCG), Food & Beverage Importers**
+- **Cross-Border FMCG, Food & Beverage Importers**
 - **Chemical, Agricultural Input & Specialty Raw Material Wholesalers**
-- **Medical Device, Pharmaceutical & Commercial Equipment Regional Master Distributors**
-- **Automotive Aftermarket Parts & Heavy Duty Component Networks**
+- **Medical Device, Pharmaceutical & Commercial Equipment Regional Distributors**
+- **Automotive Aftermarket Parts & Heavy-Duty Component Networks**
 
-### Model Scope & Operational Boundaries
+### Scope Boundaries & Limitations
 
-To remain fast, transparent, and immediately usable without IT integration:
-- **What It Is:** A pre-transaction strategic pricing, landed-cost, fulfillment, and working-capital simulation engine.
-- **What It Is Not:** It is **not** a transaction-processing ERP (SAP, NetSuite, Microsoft Dynamics), a statutory tax-filing or automated customs brokerage classification engine (HTS/HS legal compliance), or an automated EDI invoicing platform. Accurate decision outputs depend on validated commercial, freight, and tariff inputs.
+This workbook is a **pre-transaction strategic pricing, landed-cost, fulfillment, and working-capital simulation workbook** in Microsoft Excel. Out of the box, it is **not** intended as:
+- A transaction-processing ERP (SAP, NetSuite, Microsoft Dynamics), Warehouse Management System (WMS), or automated EDI invoicing platform.
+- A statutory tax-filing engine, legal customs-brokerage HS/HTS tariff classifier, or substitute for local tax advice (VAT recoverability, customs valuation bases, and duty exemptions must be verified against current country regulations).
+- A complete 3D container loading optimizer or live FX rate feed (container capacity estimates are volume-based without weight/pallet geometry limits, and FX rates are user-maintained reference inputs).
+- **Excel Compatibility:** Uses modern Excel dynamic-array and array-shaping functions (`LET`, `XLOOKUP`, `FILTER`, `UNIQUE`, `SORT`, `SWITCH`, `HSTACK`). Requires **Microsoft 365**, **Excel 2024**, or **Excel for the Web**; Excel 2016, Excel 2019, and perpetual Excel 2021 (which does not natively support `HSTACK`) are not compatible.
 
 ---
-
-## About the Architecture: Productized Commercial Reasoning in Excel & Web
-
-Complex distribution businesses often bleed margin not from a lack of data, but because **purchasing data, freight tariffs, warehouse rates, sales discounts, and financing costs sit in five separate spreadsheets**. 
-
-This project approaches spreadsheet engineering as **productized commercial reasoning** centered on one core question:
-
-> *"What exact cost, logistics, and financing variables must be connected in one view so a commercial team can approve a price, quote a customer, or choose a fulfillment route with complete confidence?"*
-
-The **B2B Distribution Pricing & Profitability Engine** links **Supplier FOB Costs → Cross-Border Landed Costs → Order-Level Cost-to-Serve → Price Waterfall Guardrails → Inventory Working Capital → Multi-Country Consolidated P&L** into one transparent, auditable model—giving distributors enterprise-grade pricing discipline without enterprise software overhead.
 
 ## Technical Details
 
 <details>
-<summary>For technical reviewers, Excel practitioners, and collaborators</summary>
+<summary><strong>For technical reviewers, financial modelers, Excel practitioners, and collaborators</strong></summary>
 
-<details>
-<summary><strong>Workbook Architecture</strong></summary>
+### Workbook Architecture (16 Business Worksheets Across 6 Modules)
 
-The workbook consists of six functional modules and 16 business worksheets. Its architecture follows a decision-oriented sequence: master data establishes the assumptions, cost engines determine the economics, commercial rules establish pricing boundaries, operational models test fulfillment feasibility, financial analysis evaluates the consequences, and the final outputs support management review and customer communication.
+The workbook organizes master assumptions, cost engines, pricing guardrails, fulfillment simulation, financial modeling, and executive/customer outputs into six functional modules using structured Excel Tables (`tbl_` naming convention):
 
-| Module | Worksheets | Primary responsibility |
-|---|---|---|
-| Master Foundation | `01_Control Panel`, `02_Product Master`, `03_Country Master`, `04_Cost Inputs` | Centralize model settings, SKU attributes, country assumptions, and operating cost standards. |
-| Demand & Dynamic Cost Engine | `05_Demand & Orders`, `06_Landed Cost Engine`, `07_Cost-to-Serve Engine` | Translate demand assumptions into landed cost and customer-level fulfillment economics. |
-| Pricing & Commercial Policy Engine | `08_Pricing Engine`, `09_Pricing Matrix`, `10_MOQ & Order Policy` | Establish price boundaries, evaluate combined commercial concessions, and calculate order thresholds. |
-| Supply Chain & Fulfillment Simulation | `11_Logistics Scenarios`, `12_Inventory & Purchasing` | Compare distribution routes and derive replenishment requirements under demand and lead-time uncertainty. |
-| Financial Modeling & Sensitivity | `13_Financial Model`, `14_Sensitivity` | Evaluate country-level and consolidated profitability, working capital, financing gaps, and downside scenarios. |
-| Executive Dashboard & Price Lists | `15_Decision Dashboard`, `16_Customer Price Lists` | Surface decision alerts and produce customer-facing price lists without exposing internal cost and margin data. |
+| Module | Worksheets | Primary Responsibility |
+| :--- | :--- | :--- |
+| **1. Master Foundation** | `01_Control Panel`, `02_Product Master`, `03_Country Master`, `04_Cost Inputs` | Centralize global policies, SKU specs, country FX/tax/financing rules, and standard operating cost drivers |
+| **2. Demand & Dynamic Cost Engine** | `05_Demand & Orders`, `06_Landed Cost Engine`, `07_Cost-to-Serve Engine` | Translate active demand scenarios into SKU landed cost and order-level fulfillment/financing economics |
+| **3. Pricing & Commercial Policy** | `08_Pricing Engine`, `09_Pricing Matrix`, `10_MOQ & Order Policy` | Establish floor/target/list prices, evaluate combined concessions and approval flags, and set carton-rounded MOQs |
+| **4. Supply Chain & Fulfillment** | `11_Logistics Scenarios`, `12_Inventory & Purchasing` | Model logistics crossover volumes across fulfillment routes and derive safety stock, ROP, and suggested POs |
+| **5. Financial Modeling & Sensitivity** | `13_Financial Model`, `14_Sensitivity` | Consolidate country/group P&L, Net Working Capital, financing gaps, and demand/freight/discount/FX shocks |
+| **6. Executive & Customer Outputs** | `15_Decision Dashboard`, `16_Customer Price Lists` | Surface management alerts and generate clean customer price lists excluding internal cost and margin data |
 
-<details>
-<summary><strong>Data flow</strong></summary>
+#### End-to-End Analytical Flow
 
 ```text
 Product Master ─────────┐
 Country Master ─────────┼──> Landed Cost Engine
 Cost Inputs ────────────┘             │
-                                     ▼
+                                      ▼
 Demand & Orders ─────────────> Cost-to-Serve Engine
-                                     │
-                                     ▼
+                                      │
+                                      ▼
                                Pricing Engine
-                                     │
-                      ┌──────────────┼──────────────┐
-                      ▼              ▼              ▼
-                Pricing Matrix   Order Policy   Logistics Scenarios
-                      │              │              │
-                      └──────────────┴──────┬───────┘
-                                            ▼
-                                  Inventory & Purchasing
-                                            │
-                                            ▼
-                                      Financial Model
-                                            │
-                                            ▼
-                                       Sensitivity
-                                            │
-                                            ▼
-                               Decision Dashboard
-                                            │
-                                            ▼
-                                  Customer Price Lists
+                                      │
+                       ┌──────────────┼──────────────┐
+                       ▼              ▼              ▼
+                 Pricing Matrix   Order Policy   Logistics Scenarios
+                       │              │              │
+                       └──────────────┴──────┬───────┘
+                                             ▼
+                                   Inventory & Purchasing
+                                             │
+                                             ▼
+                                       Financial Model
+                                             │
+                                             ▼
+                                        Sensitivity
+                                             │
+                                             ▼
+                                Decision Dashboard
+                                             │
+                                             ▼
+                                   Customer Price Lists
 ```
 
-The dependency diagram describes the intended analytical flow. Specific formulas may reference multiple upstream tables directly; the diagram is not a claim that every worksheet depends exclusively on the immediately preceding worksheet.
+*(Specific formulas reference upstream structured tables directly as needed; the diagram illustrates the logical dependency flow.)*
 
-</details>
+#### Detailed Worksheet Responsibilities
 
-<details>
-<summary><strong>Core design principles</strong></summary>
-
-- **Single source of truth:** Global assumptions belong in the control panel, country-specific assumptions in the country master, and operational rates in the cost inputs table.
-- **Structured data:** Standard Excel Tables use the `tbl_` naming convention. Structured references reduce the need to maintain changing cell ranges manually.
-- **Dynamic calculations:** Microsoft 365 functions such as `LET`, `XLOOKUP`, `FILTER`, `UNIQUE`, `SORT`, `SWITCH`, and `HSTACK` support scenario selection, lookups, and dynamically generated outputs.
-- **Currency separation:** Product and operating economics can be evaluated in USD while local-currency amounts are derived using the relevant country exchange-rate assumptions.
-- **Tax treatment separation:** Non-recoverable import duties are included in landed cost. Recoverable VAT is tracked separately rather than automatically treated as an economic cost.
-- **Decision-oriented outputs:** Prices, order thresholds, fulfillment recommendations, and financial alerts are intended to make operational trade-offs visible before commercial commitments are made.
-
-</details>
-
-<details>
-<summary><strong>Worksheet responsibilities</strong></summary>
-
-| Worksheet | Main inputs | Main outputs |
-|---|---|---|
-| `01_Control Panel` | Active scenario, reporting currency, WACC, margin targets, discount limits, service-level settings | Global calculation assumptions and master-data health checks |
-| `02_Product Master` | SKU, description, category, carton quantity, unit volume, weight, FOB price, supplier MOQ, shelf life | Carton volume, carton weight, estimated container capacity |
-| `03_Country Master` | Country code, currency, exchange rate, duty and VAT assumptions, financing rate, country margin uplift | Country-level financial and commercial parameters |
+| Worksheet | Main Inputs | Main Outputs |
+| :--- | :--- | :--- |
+| `01_Control Panel` | Active scenario, reporting currency, WACC, margin targets/floors, discount limits, service-level settings | Global parameters and master-data health checks |
+| `02_Product Master` | SKU, description, category, carton qty, unit CBM, weight, FOB price, supplier MOQ, shelf life | Carton volume/weight, estimated container capacity |
+| `03_Country Master` | Country code, currency, FX rate, duty & VAT assumptions, local borrowing rate, country margin uplift | Country-level financial and commercial parameters |
 | `04_Cost Inputs` | Freight, insurance, warehousing, handling, linehaul, last-mile delivery, commission, bad-debt rates | Standard operating cost drivers |
-| `05_Demand & Orders` | Country, SKU, weekly demand, scenario adjustments, order size, payment terms | Active demand and annualized order-run estimates |
-| `06_Landed Cost Engine` | Country/SKU combinations and master-data references | CIF, duty, freight allocation, port costs, landed cost, local-currency cost, VAT reference |
-| `07_Cost-to-Serve Engine` | Country/SKU combinations and fulfillment assumptions | Storage, handling, delivery, financing, bad-debt allowance, total delivered cost |
+| `05_Demand & Orders` | Country, SKU, weekly demand, scenario multipliers, order batch size, payment terms | Active demand and annualized order-run estimates |
+| `06_Landed Cost Engine` | Country/SKU keys and master references | CIF, duty, freight allocation, port/drayage, landed cost (USD & local), separate VAT reference |
+| `07_Cost-to-Serve Engine` | Country/SKU keys and fulfillment assumptions | Storage, handling, delivery, financing, bad-debt allowance, total delivered cost |
 | `08_Pricing Engine` | Delivered cost, target margin, floor margin, country risk uplift | Floor price, target price, list price, maximum discount allowance |
-| `09_Pricing Matrix` | Proposed order quantity, payment terms, delivery arrangement, commercial concessions | Effective invoice price, realized margin, approval status |
-| `10_MOQ & Order Policy` | Delivery cost, target margin, carton constraints, supplier constraints | Customer MOQ, minimum order value, free-delivery threshold |
-| `11_Logistics Scenarios` | Demand, fixed warehouse costs, transport and fulfillment cost assumptions | Logistics crossover volume and route recommendation |
-| `12_Inventory & Purchasing` | Weekly demand, lead time, service-level settings, stock and supplier constraints | Safety stock, reorder point, suggested purchase quantity |
-| `13_Financial Model` | Demand, pricing, cost, operating and working-capital assumptions | Country P&L, consolidated results, NWC, financing-gap indicators |
-| `14_Sensitivity` | Base-case assumptions and selected downside/upside shocks | Scenario comparisons and changes in profit and cash requirements |
-| `15_Decision Dashboard` | Selected country or consolidated view, upstream model outputs | Profitability indicators, exception lists, approval alerts |
-| `16_Customer Price Lists` | Selected country and quotation currency | Customer-facing product prices, order quantities, commercial notes |
+| `09_Pricing Matrix` | Proposed order qty, payment terms, delivery method, commercial concessions | Effective invoice price, realized margin, approval status |
+| `10_MOQ & Order Policy` | Fixed drop fee, target margin, carton and supplier constraints | Customer economic MOQ, minimum order value, free-delivery threshold |
+| `11_Logistics Scenarios` | Demand, fixed warehouse costs, variable transport/fulfillment assumptions | Logistics crossover volume and route recommendation |
+| `12_Inventory & Purchasing` | Weekly demand, lead time, service-level settings, stock & supplier constraints | Safety stock, reorder point, suggested purchase quantity |
+| `13_Financial Model` | Demand, pricing, cost, operating & working-capital assumptions | Country P&L, consolidated EBIT, NWC, financing-gap indicators |
+| `14_Sensitivity` | Base assumptions and downside/upside shocks (demand, freight/discount, FX) | Scenario comparisons and profit/cash impact |
+| `15_Decision Dashboard` | Selected country or consolidated filter, upstream outputs | Profitability KPIs, exception lists, approval alerts |
+| `16_Customer Price Lists` | Selected country and quotation currency | Sanitized customer prices, MOQs, and commercial notes (no internal cost/margin fields) |
 
-</details>
+### Reference Country & Currency Model
 
-<details>
-<summary><strong>Country and currency model</strong></summary>
+The reference `03_Country Master` models four Central American markets using the convention **local currency units per USD** *(illustrative specification placeholders—replace with live approved rates and statutory tax figures prior to production use)*:
 
-The country master covers four markets:
+| Code | Country | Local Currency | Illustrative FX Rate (Local / USD) |
+| :--- | :--- | :--- | ---: |
+| `GT` | Guatemala | `GTQ` | `7.8000` |
+| `SV` | El Salvador | `USD` | `1.0000` |
+| `HN` | Honduras | `HNL` | `24.6000` |
+| `NI` | Nicaragua | `NIO` | `36.8000` |
 
-| Code | Country | Local currency | Illustrative FX rate in the implementation specification |
-|---|---|---|---:|
-| GT | Guatemala | GTQ | 7.8000 |
-| SV | El Salvador | USD | 1.0000 |
-| HN | Honduras | HNL | 24.6000 |
-| NI | Nicaragua | NIO | 36.8000 |
+### Browser Trial Architecture vs. Excel Workbook
 
-The exchange-rate convention is **local currency units per USD**. These values are implementation examples, not verified live exchange rates or current tax guidance. Production use requires current, approved financial and statutory inputs.
+The GitHub Pages trial (`https://hyvoid.github.io/b2b-pricing-landed-cost-excel-model/`) provides a client-side interactive walkthrough of the core landed-cost and B2B margin logic. It does not replicate the 16-worksheet Excel architecture, `tbl_` structured multi-country tables, `09_Pricing Matrix` approval governance, `11_Logistics Scenarios` crossover analysis, `13_Financial Model` NWC/financing-gap checks, `14_Sensitivity` stress matrices, or sanitized `16_Customer Price Lists`.
 
-</details>
+### Illustrative Worked Example
 
-</details>
+*Hypothetical single-SKU example demonstrating the price-boundary workflow (not a live country or product forecast):*
 
-<details>
-<summary><strong>Three Traps That Catch Even Experienced Distribution Managers</strong></summary>
+| Component | Illustrative Value |
+| :--- | ---: |
+| Supplier FOB purchase price | $\$10.00$ |
+| Allocated international freight & insurance | $\$1.00$ |
+| **CIF value** | **$\$11.00$** |
+| Import duty (assumed $10\%$) | $\$1.10$ |
+| Allocated port & customs drayage | $\$0.40$ |
+| **Unit Landed Cost** | **$\$12.50$** |
+| Fulfillment & credit financing (Cost-to-Serve) | $\$1.50$ |
+| **Total Delivered Cost** | **$\$14.00$** |
+| Required Target / Floor Contribution Margin | $25\%$ / $12\%$ |
 
-<details>
-<summary><strong>Trap 1 — A positive markup is not proof of a profitable order</strong></summary>
+Under selling-price-based margins:
 
-**1. Decision:** Approve a customer price because it exceeds the supplier's FOB purchase price.
+$$
+P_{\text{target}} = \frac{14.00}{1 - 0.25} = \$18.67, \qquad P_{\text{floor}} = \frac{14.00}{1 - 0.12} = \$15.91
+$$
 
-**2. Hidden flaw:** The calculation ignores the cost of getting the product into the destination market and delivering it to the customer.
+A proposed selling price of $\$17.00$ yields $\$3.00$ unit contribution ($17.65\%$ margin)—above the $\$15.91$ floor yet below the $\$18.67$ target, routing the quote for structured commercial review rather than blindly approving it off the $\$10.00$ FOB spread.
 
-**3. Why the recommendation changes:** Import duty, freight, insurance, customs handling, storage, delivery, and financing can consume the apparent markup.
+### Formula Reference Patterns
 
-**4. Why the reasoning fails:** FOB is a procurement reference, not a complete measure of the economics of a delivered customer order.
+The expressions below summarize the principal calculation patterns in the implementation specification (reconcile against exact table/cell references if customizing):
 
-**5. Corrected approach:** Establish landed cost first, then add the applicable cost-to-serve components. Compare the proposed selling price with the resulting cost and required margin.
-
-**6. Decision outcome:** A price that looked acceptable under purchase-price markup may require a higher quote, a different delivery arrangement, a larger order, or an explicit commercial exception.
-
-| Illustrative unit economics | Amount |
-|---|---:|
-| Supplier FOB price | $10.00 |
-| Freight, insurance, duty and port costs | $3.00 |
-| Landed cost | $13.00 |
-| Additional fulfillment and financing costs | $2.00 |
-| Total delivered cost | $15.00 |
-| Proposed selling price | $16.00 |
-| Contribution before any additional unmodeled costs | $1.00 |
-
-The example is illustrative. It shows why the same $6 spread over FOB cost does not represent a $6 contribution after fulfillment.
-
-<details>
-<summary>Formula reference — landed cost and delivered cost</summary>
-
+#### 1. Master Data & Scenario Demand
 ```excel
-Unit_CIF_USD =
-    FOB_Price_USD
-    + Unit_Freight_USD
-    + Unit_Insurance_USD
-```
+' Estimated Container Capacity (volume-based; excludes weight/pallet geometry limits)
+=LET(feu_cbm, Control_Panel!$C$12, sku_cbm, [@[Unit_CBM]], IF(sku_cbm>0, INT(feu_cbm/sku_cbm), 0))
 
-```excel
-Unit_Duty_DAI_USD =
-    Unit_CIF_USD * Import_Duty_Rate
-```
-
-```excel
-Unit_Landed_Cost_USD =
-    Unit_CIF_USD
-    + Unit_Duty_DAI_USD
-    + Unit_Port_Drayage_USD
-```
-
-```excel
-Total_Delivered_Cost_USD =
-    Unit_Landed_Cost_USD
-    + Total_Cost_to_Serve_USD
-```
-
-**Logic note:** Recoverable VAT is maintained as a separate tax-reference amount in the specified landed-cost design. Confirm local tax treatment before applying the model to actual transactions.
-
-</details>
-
-</details>
-
-<details>
-<summary><strong>Trap 2 — Discount, payment terms, and delivery cannot be assessed independently</strong></summary>
-
-**1. Decision:** Grant a volume discount and longer payment terms while retaining free delivery.
-
-**2. Hidden flaw:** Each concession appears manageable in isolation, but the combined package reduces realized revenue and increases service or financing costs.
-
-**3. Why the recommendation changes:** The actual contribution can fall below the minimum acceptable margin even when the invoice price remains above the nominal floor calculated for standard terms.
-
-**4. Why the reasoning fails:** Commercial concessions interact. A discount affects revenue; extended credit changes working-capital exposure; delivery terms affect fulfillment costs.
-
-**5. Corrected approach:** Evaluate the effective invoice price and the relevant order-level cost after applying all proposed commercial conditions.
-
-**6. Decision outcome:** Approve the package only when it remains within the defined commercial policy, or escalate it for explicit approval.
-
-| Review dimension | Incomplete approach | Corrected approach |
-|---|---|---|
-| Volume discount | Assess the discount alone | Include all price concessions |
-| Payment terms | Treat the invoice value as cash-equivalent | Include the applicable financing exposure |
-| Delivery | Treat delivery as a standard overhead | Allocate relevant fulfillment costs to the order |
-| Approval | Compare only with list price | Compare realized economics with the required floor and approval rules |
-
-<details>
-<summary>Formula reference — price and margin boundaries</summary>
-
-```excel
-Floor_Price_USD =
-    Unit_Delivered_Cost_USD
-    / (1 - Required_Floor_Margin)
-```
-
-```excel
-Target_Price_USD =
-    Unit_Delivered_Cost_USD
-    / (1 - Required_Target_Margin)
-```
-
-```excel
-Max_Allowable_Discount_% =
-    (List_Price_USD - Floor_Price_USD)
-    / List_Price_USD
-```
-
-These expressions assume a margin defined as a percentage of selling price and valid margin inputs below 100%. The order-level margin must still be calculated using the effective selling price and the costs relevant to that transaction.
-
-</details>
-
-</details>
-
-<details>
-<summary><strong>Trap 3 — Positive operating profit does not guarantee adequate liquidity</strong></summary>
-
-**1. Decision:** Expand distribution because the projected country P&L shows positive operating profit.
-
-**2. Hidden flaw:** Growth requires more inventory and may increase customer receivables before supplier payments and customer collections settle.
-
-**3. Why the recommendation changes:** The company may need additional funding to carry inventory and receivables even while its projected operating result remains positive.
-
-**4. Why the reasoning fails:** Profitability and liquidity measure different things. Revenue recognition and operating profit do not establish that sufficient cash is available at every point in the operating cycle.
-
-**5. Corrected approach:** Review operating results together with inventory, accounts receivable, accounts payable, and the resulting working-capital requirement. Test downside demand and freight or currency shocks.
-
-**6. Decision outcome:** Expansion may require revised credit terms, smaller or staged purchasing commitments, different inventory policies, or additional financing.
-
-<details>
-<summary>Formula reference — working capital and financing exposure</summary>
-
-```excel
-Net_Working_Capital =
-    Accounts_Receivable
-    + Inventory
-    - Accounts_Payable
-```
-
-A simplified funding-gap measure can compare modeled funding requirements with available financing capacity. The precise calculation depends on the workbook's financing assumptions and the fields implemented in the financial model.
-
-A positive working-capital requirement is not automatically a credit shortfall. A financing gap exists only when the relevant funding requirement exceeds the available funding capacity under the model's definitions.
-
-</details>
-
-</details>
-
-</details>
-
-<details>
-<summary><strong>Example Scenario</strong></summary>
-
-Consider an illustrative SKU supplied at an FOB price of $10.00 per unit. The product is shipped to one of the modeled markets and sold to a customer under a defined delivery and payment arrangement.
-
-The following example demonstrates the decision sequence. The figures are hypothetical and are not a forecast for any particular country or product.
-
-| Input or calculation | Illustrative value |
-|---|---:|
-| FOB purchase price | $10.00 |
-| Allocated international freight and insurance | $1.00 |
-| CIF value | $11.00 |
-| Import duty at an assumed 10% | $1.10 |
-| Allocated port and customs costs | $0.40 |
-| Landed cost | $12.50 |
-| Fulfillment and financing cost | $1.50 |
-| Total delivered cost | $14.00 |
-| Required target contribution margin | 25% |
-| Required floor contribution margin | 12% |
-
-Under a selling-price-based margin convention, the target price is:
-
-\[
-P_{\text{target}}=\frac{14.00}{1-0.25}=\$18.67
-\]
-
-The floor price is:
-
-\[
-P_{\text{floor}}=\frac{14.00}{1-0.12}=\$15.91
-\]
-
-A proposed selling price of $17.00 would produce a contribution of $3.00 per unit before any additional costs not represented in the modeled delivered-cost figure. Its contribution margin would be approximately 17.65%.
-
-The proposal would exceed the illustrative floor but remain below the target price. That is a materially different conclusion from merely observing that $17.00 is higher than the $10.00 FOB price.
-
-The next decision is not automatically to reject the transaction. It is to determine whether the order volume, customer terms, delivery arrangement, and strategic context justify accepting a below-target but above-floor transaction, subject to the applicable approval policy.
-
-</details>
-
-<details>
-<summary><strong>Formula Reference</strong></summary>
-
-The formulas below document the principal calculation patterns and their business purpose. They are based on the implementation specification. Before production deployment, reconcile each expression with the final workbook's actual table names, columns, and formula cells.
-
-<details>
-<summary>1. Master data, demand scenarios, and dynamic lookups</summary>
-
-**Purpose:** Establish consistent keys and assumptions before calculating commercial outputs.
-
-#### SKU container capacity
-
-```excel
-=LET(
-    feu_cbm, Control_Panel!$C$12,
-    sku_cbm, [@[Unit_CBM]],
-    IF(sku_cbm > 0, INT(feu_cbm / sku_cbm), 0)
-)
-```
-
-This estimates the number of units that fit within the configured container-volume allowance. It is a volume-based estimate, not a complete loading plan: weight limits, palletization, packaging geometry, and operational utilization may reduce actual capacity.
-
-#### Active demand by scenario
-
-```excel
+' Active Demand by Scenario
 =LET(
     scenario, Control_Panel!$C$4,
     base_qty, [@[Base_Demand_Qty]],
     high_rate, [@[High_Scenario_Uplift_%]],
     low_rate, [@[Low_Scenario_Downside_%]],
-    SWITCH(
-        scenario,
-        "Base", base_qty,
-        "High", ROUND(base_qty * (1 + high_rate), 0),
-        "Low", ROUND(base_qty * (1 + low_rate), 0),
-        base_qty
-    )
+    SWITCH(scenario, "Base", base_qty, "High", ROUND(base_qty*(1+high_rate), 0), "Low", ROUND(base_qty*(1+low_rate), 0), base_qty)
 )
+
+' Annualized Order Runs
+=LET(batch, [@[Order_Batch_Units]], demand, [@[Active_Demand_Qty]], IF(batch>0, (demand*52)/batch, 0))
 ```
 
-The active scenario determines which demand quantity feeds the downstream calculations.
-
-#### Annualized order frequency
-
+#### 2. Landed Cost, Separate VAT & Cost-to-Serve
 ```excel
-=LET(
-    batch, [@[Order_Batch_Units]],
-    demand, [@[Active_Demand_Qty]],
-    IF(batch > 0, (demand * 52) / batch, 0)
-)
-```
+' Allocated FEU Freight per Unit
+=LET(feu_freight, XLOOKUP([@[Country_Code]], tbl_CostInputs[Country_Code], tbl_CostInputs[Ocean_Freight_FEU], 0), cap_units, [@[Container_Cap_Units]], IF(cap_units>0, feu_freight/cap_units, 0))
 
-The calculation estimates annual order runs from the modeled weekly demand and typical order size. Its accuracy depends on consistent demand units and a valid order-batch assumption.
+' Marine Insurance & CIF
+=LET(ins_rate, XLOOKUP([@[Country_Code]], tbl_CostInputs[Country_Code], tbl_CostInputs[Marine_Insurance_Rate], 0), ([@[FOB_Price_USD]] + [@[Unit_Freight_USD]]) * ins_rate)
+=[@[FOB_Price_USD]] + [@[Unit_Freight_USD]] + [@[Unit_Insurance_USD]]
 
-#### General lookup pattern
-
-```excel
-=XLOOKUP(
-    [@[Country_Code]],
-    tbl_CountryMaster[Country_Code],
-    tbl_CountryMaster[FX_Rate_to_USD],
-    0
-)
-```
-
-Use a consistent business key to retrieve a country parameter. A zero or other fallback must not be interpreted as evidence that the underlying master data is valid; missing-key checks should be performed separately.
-
-</details>
-
-<details>
-<summary>2. Landed cost, tax separation, and cost-to-serve</summary>
-
-**Purpose:** Establish the cost of importing the product and serving the customer.
-
-#### Freight allocation
-
-```excel
-=LET(
-    feu_freight,
-        XLOOKUP(
-            [@[Country_Code]],
-            tbl_CostInputs[Country_Code],
-            tbl_CostInputs[Ocean_Freight_FEU],
-            0
-        ),
-    cap_units, [@[Container_Cap_Units]],
-    IF(cap_units > 0, feu_freight / cap_units, 0)
-)
-```
-
-The specified model allocates container freight over the estimated unit capacity. The resulting unit cost depends on the assumed loading utilization.
-
-#### Insurance and CIF
-
-```excel
-=LET(
-    ins_rate,
-        XLOOKUP(
-            [@[Country_Code]],
-            tbl_CostInputs[Country_Code],
-            tbl_CostInputs[Marine_Insurance_Rate],
-            0
-        ),
-    ([@[FOB_Price_USD]] + [@[Unit_Freight_USD]]) * ins_rate
-)
-```
-
-```excel
-=[@[FOB_Price_USD]]
- + [@[Unit_Freight_USD]]
- + [@[Unit_Insurance_USD]]
-```
-
-The second expression produces the model's CIF reference value from FOB, freight, and insurance.
-
-#### Import duty and landed cost
-
-```excel
+' Import Duty, Landed Cost & Separate Recoverable VAT Reference
 =[@[Unit_CIF_USD]] * [@[Import_Duty_Rate]]
+=[@[Unit_CIF_USD]] + [@[Unit_Duty_DAI_USD]] + [@[Unit_Port_Drayage_USD]]
+=LET(vat_rate, XLOOKUP([@[Country_Code]], tbl_CountryMaster[Country_Code], tbl_CountryMaster[VAT_Rate], 0), ([@[Unit_CIF_USD]] + [@[Unit_Duty_DAI_USD]]) * vat_rate)
+
+' Total Cost-to-Serve & Delivered Cost
+=SUM([@[Unit_Storage_Cost_USD]]:[@[Unit_BadDebt_Cost_USD]])
+=[@[Unit_Landed_Cost_USD]] + [@[Total_Cost_to_Serve_USD]]
 ```
 
+#### 3. Pricing Boundaries, Economic MOQ & Approval Governance
 ```excel
-=[@[Unit_CIF_USD]]
- + [@[Unit_Duty_DAI_USD]]
- + [@[Unit_Port_Drayage_USD]]
-```
+' Target Price, Floor Price & Maximum Allowable Discount
+=LET(cost, [@[Unit_Delivered_Cost_USD]], target_margin, [@[Required_Target_Margin]], IF(target_margin<1, cost/(1-target_margin), 0))
+=LET(cost, [@[Unit_Delivered_Cost_USD]], floor_margin, [@[Required_Floor_Margin]], IF(floor_margin<1, cost/(1-floor_margin), 0))
+=LET(list_p, [@[List_Price_USD]], floor_p, [@[Floor_Price_USD]], IF(list_p>0, (list_p-floor_p)/list_p, 0))
 
-The specified landed-cost definition includes CIF, import duty, and allocated port and drayage charges. Other import-related costs should be added if they are applicable and absent from the current model.
-
-#### Recoverable VAT reference
-
-```excel
-=LET(
-    vat_rate,
-        XLOOKUP(
-            [@[Country_Code]],
-            tbl_CountryMaster[Country_Code],
-            tbl_CountryMaster[VAT_Rate],
-            0
-        ),
-    taxable_base,
-        [@[Unit_CIF_USD]] + [@[Unit_Duty_DAI_USD]],
-    taxable_base * vat_rate
-)
-```
-
-This formula illustrates the implementation's VAT reference calculation. Actual VAT recoverability, taxable base, customs valuation, and local treatment must be verified against the relevant country's rules.
-
-#### Total cost-to-serve and delivered cost
-
-```excel
-=SUM(
-    [@[Unit_Storage_Cost_USD]]:
-    [@[Unit_BadDebt_Cost_USD]]
-)
-```
-
-```excel
-=[@[Unit_Landed_Cost_USD]]
- + [@[Total_Cost_to_Serve_USD]]
-```
-
-The cost-to-serve aggregation includes storage, handling, last-mile delivery, financing, and the modeled bad-debt allowance.
-
-</details>
-
-<details>
-<summary>3. Pricing, order policy, and approval controls</summary>
-
-**Purpose:** Convert full-cost economics into actionable commercial boundaries.
-
-#### Target price and floor price
-
-```excel
-=LET(
-    cost, [@[Unit_Delivered_Cost_USD]],
-    target_margin, [@[Required_Target_Margin]],
-    IF(target_margin < 1, cost / (1 - target_margin), 0)
-)
-```
-
-```excel
-=LET(
-    cost, [@[Unit_Delivered_Cost_USD]],
-    floor_margin, [@[Required_Floor_Margin]],
-    IF(floor_margin < 1, cost / (1 - floor_margin), 0)
-)
-```
-
-These expressions assume the target and floor margins are defined against selling price rather than cost.
-
-#### Maximum discount allowance
-
-```excel
-=LET(
-    list_p, [@[List_Price_USD]],
-    floor_p, [@[Floor_Price_USD]],
-    IF(list_p > 0, (list_p - floor_p) / list_p, 0)
-)
-```
-
-The calculation measures the percentage reduction from list price to floor price. It does not independently authorize a discount: commercial approval thresholds and order-level margin checks remain separate controls.
-
-#### Customer economic MOQ
-
-```excel
+' Carton-Rounded Customer Economic MOQ & Minimum Order Value
 =LET(
     fixed_fee, [@[Fixed_Drop_Order_Fee]],
     margin_unit, [@[Unit_Margin_Contribution]],
-    pack_carton,
-        XLOOKUP(
-            [@[SKU_Code]],
-            tbl_ProductMaster[SKU_Code],
-            tbl_ProductMaster[Units_Per_Carton],
-            1
-        ),
-    break_even_units,
-        IF(margin_unit > 0, CEILING(fixed_fee / margin_unit, 1), 1),
+    pack_carton, XLOOKUP([@[SKU_Code]], tbl_ProductMaster[SKU_Code], tbl_ProductMaster[Units_Per_Carton], 1),
+    break_even_units, IF(margin_unit>0, CEILING(fixed_fee/margin_unit, 1), 1),
     CEILING(break_even_units, pack_carton)
 )
-```
+=[@[Customer_Economic_MOQ]] * [@[Target_Price_USD]]
 
-The specified formula estimates the order quantity needed to cover a fixed delivery or order cost, then rounds to a full-carton quantity. The model's `Unit_Margin_Contribution` definition and the costs included in that contribution must be checked before relying on the result.
-
-#### Minimum order value and free-delivery threshold
-
-```excel
-=[@[Customer_Economic_MOQ]]
- * [@[Target_Price_USD]]
-```
-
-```excel
+' Free-Delivery Threshold & Approval Status
+=LET(drop_fee, [@[Fixed_Drop_Order_Fee]], target_margin, Control_Panel!$C$7, IF(target_margin>0, ROUNDUP(drop_fee/target_margin, -1), 0))
 =LET(
-    drop_fee, [@[Fixed_Drop_Order_Fee]],
-    target_margin, Control_Panel!$C$7,
-    IF(target_margin > 0, ROUNDUP(drop_fee / target_margin, -1), 0)
+    margin, [@[Actual_Net_Margin_%]], min_floor, Control_Panel!$C$8,
+    list_p, [@[Base_List_Price_USD]], net_p, [@[Net_Effective_Price_USD]],
+    discount_rate, IF(list_p>0, (list_p-net_p)/list_p, 0), max_disc_limit, Control_Panel!$C$10,
+    IFS(margin<min_floor, "Below minimum margin", discount_rate>max_disc_limit, "Approval required", TRUE, "Within policy")
 )
 ```
+*(Note: If the delivered workbook uses localized status text in downstream formulas, preserve exact matching strings or update dependent formulas together.)*
 
-The minimum order value follows the economic MOQ. The free-delivery threshold is a simplified policy estimate based on the fixed drop fee and target margin assumption; validate its behavior against the actual commercial policy before deployment.
+#### 4. Logistics Crossover, Statistical Safety Stock & Financial Waterfall
+- **Logistics Crossover Volume ($S > 0$):**
+  $$Q^* = \frac{\Delta F}{S}$$
+  where $\Delta F$ is additional annual fixed warehouse cost and $S$ is per-unit variable transport/fulfillment savings.
+- **Safety Stock & Reorder Point:**
+  $$SS = z \times \sigma_d \times \sqrt{L}, \qquad ROP = \bar{d}L + SS$$
+- **Profit Waterfall (`13_Financial Model`):** `Net Revenue - COGS = Gross Profit - Fulfillment OpEx = Contribution Margin - Sales Commission & Bad-Debt Allowance = Operating EBIT` (ensure zero double-counting between landed cost and operating expenses).
+- **Net Working Capital:** `=[@[Accounts_Receivable_USD]] + [@[Inventory_Capital_USD]] - [@[Accounts_Payable_USD]]`
 
-#### Approval status
+### Validation Rules & Model Integrity Controls
 
-```excel
-=LET(
-    margin, [@[Actual_Net_Margin_%]],
-    min_floor, Control_Panel!$C$8,
-    list_p, [@[Base_List_Price_USD]],
-    net_p, [@[Net_Effective_Price_USD]],
-    discount_rate,
-        IF(list_p > 0, (list_p - net_p) / list_p, 0),
-    max_disc_limit, Control_Panel!$C$10,
-    IFS(
-        margin < min_floor,
-            "🚨 Below minimum margin",
-        discount_rate > max_disc_limit,
-            "⚠️ Approval required",
-        TRUE,
-            "✅ Within policy"
-    )
-)
-```
+| Field or Control | Validation Rule | Expected Error Behavior |
+| :--- | :--- | :--- |
+| `SKU_Code` & `Country_Code` | Unique SKU codes; valid country codes (`GT`, `SV`, `HN`, `NI`) | Flag duplicates or unmatched keys before lookups |
+| `Units_Per_Carton` & `Unit_CBM` | Positive integer carton pack; `Unit_CBM > 0` for volume allocation | Reject/flag zero or negative values; prevent zero-capacity division |
+| `Supplier_FOB_USD` & `FX_Rate_to_USD` | Non-negative FOB; positive FX rate (`Local / USD`) | Flag missing, zero, or negative values |
+| `Import_Duty_Rate`, `VAT_Rate`, `VAT_Recoverable` | Valid percentages; explicit Boolean VAT recoverability flag | Flag invalid or unverified tax settings |
+| Target & Floor Margins | Strictly $< 100\%$ for selling-price formulas | Block invalid denominators ($\le 0$) |
+| `Order_Units`, `Terms_Days`, `Delivery_Method` | Positive order qty; supported payment terms (`0`, `30`, `60`, `90`); valid delivery term (`Delivered` / `ExWorks`) | Flag unsupported values rather than defaulting silently |
+| Discount Approval & Price Floor | Evaluate realized margin and effective discount against `01_Control Panel` limits | Flag transactions below floor or requiring approval |
+| Table Expansion & Spill Ranges | Keep calculated columns as Table formulas; keep spill ranges unobstructed | Resolve `#SPILL!` or overwritten formulas before relying on outputs |
+| `16_Customer Price Lists` Privacy | Exclude internal FOB costs, duties, operating rates, and margin fields | Audit external quotation exports prior to sending to clients |
 
-The displayed English status labels are explanatory equivalents of the original implementation's Chinese status labels. If the workbook uses exact text matching in downstream formulas, preserve the workbook's original strings or update all dependent references together.
+*Model integrity baseline:* The specification maps 29 assumed input fields to 24 key output fields across the 16 worksheets. Always verify country/SKU composite keys, recalculate after material parameter edits, and confirm dashboard alerts agree with `09_Pricing Matrix` and `13_Financial Model`.
 
-</details>
+### Software Compatibility Note
 
-<details>
-<summary>4. Logistics, inventory, and replenishment</summary>
-
-**Purpose:** Compare fulfillment structures and translate demand assumptions into purchasing decisions.
-
-#### Logistics crossover principle
-
-A simplified fixed-cost versus variable-cost crossover can be expressed as:
-
-\[
-Q^*=\frac{\Delta F}{S}
-\]
-
-Where:
-
-- \(Q^*\) is the approximate annual volume at which the alternative fulfillment model becomes competitive.
-- \(\Delta F\) is the additional annual fixed cost of the alternative.
-- \(S\) is the per-unit variable cost saving.
-
-The calculation is meaningful only when the alternative actually saves variable cost (\(S>0\)). If the saving is zero or negative, there is no finite positive crossover under this simplified formulation.
-
-The implementation specification uses a fixed warehouse-cost assumption and a 100-unit rounding increment in its crossover example. Such assumptions should be moved into controlled parameters when they need to vary by country or operating structure.
-
-#### Dynamic safety stock and reorder point
-
-The intended model uses a target service level, demand variability, and lead time to establish protection against demand and supply uncertainty.
-
-A common analytical formulation is:
-
-\[
-SS = z \times \sigma_d \times \sqrt{L}
-\]
-
-\[
-ROP = \bar d L + SS
-\]
-
-Where:
-
-- \(SS\) is safety stock.
-- \(z\) is the service-level factor.
-- \(\sigma_d\) is the standard deviation of demand per period.
-- \(L\) is lead time expressed in the same period units.
-- \(\bar d\) is average demand per period.
-- \(ROP\) is the reorder point.
-
-These equations describe the standard independent-period-demand formulation. They are not a substitute for checking the final workbook's implemented formula. If demand and lead time are both variable, or demand is seasonal, the uncertainty calculation may require a different treatment.
-
-#### Suggested purchase quantity
-
-The purchase recommendation should account for:
-
-- the quantity needed to restore stock toward the selected inventory target;
-- current available stock and relevant open orders;
-- supplier MOQ;
-- carton or other packaging multiples;
-- remaining shelf life and excess-inventory risk.
-
-A suggested purchase quantity must not be interpreted as a purchase authorization. Procurement should validate actual stock, open purchase orders, supplier constraints, and demand assumptions before releasing an order.
+Because the workbook relies on modern Excel dynamic-array and array-shaping functions (`LET`, `XLOOKUP`, `FILTER`, `UNIQUE`, `SORT`, `SWITCH`, `HSTACK`), **Microsoft 365**, **Excel 2024**, or **Excel for the Web** is required for full compatibility. Legacy perpetual versions (Excel 2016, Excel 2019, and perpetual Excel 2021 without `HSTACK`) are not compatible. No VBA macros or external add-ins are required.
 
 </details>
 
-<details>
-<summary>5. Financial modeling, sensitivity, and management reporting</summary>
+---
 
-**Purpose:** Connect commercial decisions to operating profit and funding requirements.
+## Questions, Feedback & Ongoing Product Updates
 
-#### Country and consolidated financial model
+This product is maintained and improved through practical use and user feedback. If you use the tool, you can ask questions, suggest improvements, report issues, or follow product updates through the links below:
 
-The implementation follows a profit waterfall:
+- **Questions & workflow fit:** [Ask about SKU landed-cost build-up, import duties and logistics allocation, price waterfalls, floor prices, customer cost-to-serve, MOQ, payment-term financing, fulfillment models, FX sensitivity, or country P&Ls](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/questions)
+- **Ideas & improvements:** [Suggest additional landed-cost components, concession types, pricing guardrails, or profitability views](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/ideas)
+- **Report a bug or technical issue:** [Open the b2b-pricing-landed-cost-excel-model issue form](https://github.com/HyVoid/b2b-pricing-landed-cost-excel-model/issues/new?template=bug-report.yml) *(include the smallest reproducible example, Excel version, affected worksheet and input field, expected vs. actual result, and specify whether the issue occurred in the browser demo or Excel workbook)*
+- **Product updates & changelog:** [Follow product updates](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/product-updates)
 
-```text
-Net Revenue
-    - Cost of Goods Sold
-    = Gross Profit
-    - Fulfillment Operating Expenses
-    = Contribution Margin
-    - Sales Commission and Bad-Debt Allowance
-    = Operating EBIT
-```
+*Privacy & data handling reminder: Share synthetic or adequately de-identified examples only. Do not publish raw workbooks, supplier quotations, customer price lists, customer identities, customs declarations, commercial contracts, bank data, tax identifiers, or proprietary country-level margins in public GitHub issues or discussions. Use fictional SKUs, countries, rates, and deal figures. For browser-based tools, do not infer data storage, transmission, or retention behavior from the user interface alone—use synthetic data whenever uncertain.*
 
-The precise mapping of each cost to COGS, fulfillment expense, or commercial expense must remain consistent with the organization's accounting policy. The same expense must not be counted in both landed cost and operating expenses.
+---
 
-#### Working capital
+## About Theseus Workshop
 
-```excel
-=[@[Accounts_Receivable_USD]]
- + [@[Inventory_Capital_USD]]
- - [@[Accounts_Payable_USD]]
-```
+**Practical industry frameworks, simplified into everyday Excel tools.**
 
-This expresses the model's net working-capital definition. Funding requirements and credit availability should be evaluated separately from the operating-profit calculation.
+Theseus Workshop turns established business and operational logic into practical, lightweight decision tools. Our focus is to make useful analysis accessible through familiar spreadsheets, with clear workflows and without unnecessary software complexity.
 
-#### Demand sensitivity
+- **Get this tool:** [B2B Distribution Pricing & Profitability Excel Workbook](https://theseusworkshop.com/l/mzjxa?utm_source=github&utm_medium=GitHub%20README)
+- **Browse all toolkits:** [Theseus Workshop](https://theseusworkshop.com)
 
-The implementation compares lower, base, and higher demand scenarios. The specification uses illustrative demand multipliers of 0.80, 1.00, and 1.20.
+### Companion Tools
 
-A simplified scenario calculation scales net revenue and COGS with demand while separating modeled variable fulfillment costs from fixed warehouse costs. This is intended to expose operating leverage: lower sales do not necessarily reduce fixed costs proportionally.
+If your cross-border distribution workflow connects to retail deduction audits, multi-currency trade profitability, pricing guardrails, or short-term cash liquidity, these adjacent tools cover related commercial decisions:
 
-#### Freight and discount sensitivity
+- **[landed-cost-calculator-retail-deduction-excel](https://github.com/HyVoid/landed-cost-calculator-retail-deduction-excel)** — Reconciles PO-estimated landed costs against actual freight, duty, FX, and drayage charges while auditing retailer remittance deductions to expose SKU-level net margin.
+- **[Multi-Currency-Trade-Financial-Analyzer](https://github.com/HyVoid/Multi-Currency-Trade-Financial-Analyzer)** — Measures cross-border trade profitability across mixed-currency transactions after FX conversion effects.
+- **[Revenue-Management-Decision-Engine](https://github.com/HyVoid/Revenue-Management-Decision-Engine)** — Governs pricing adjustments through configurable analytical guardrails that prevent unnecessary margin volatility.
+- **[rolling-cashflow-forecast](https://github.com/HyVoid/rolling-cashflow-forecast)** — Forecasts short- and medium-term cash liquidity under changing inventory purchasing, receivables, and operating assumptions.
+- **[multi-entity-expense-allocation](https://github.com/HyVoid/multi-entity-expense-allocation)** — Allocates shared corporate or logistics invoices across multiple legal entities and operating assets using configurable methodologies.
 
-The model includes a two-variable stress test that varies freight cost and commercial discount assumptions. The objective is to identify combinations that cause the realized margin to fall below acceptable levels.
-
-The freight shock should be applied to a clearly defined freight baseline and a consistent allocation basis. A scenario matrix is only as reliable as those underlying assumptions.
-
-#### Currency sensitivity
-
-The model also tests local-currency depreciation. The resulting impact depends on the currency denomination of revenue, supplier purchases, debt, and operating costs.
-
-A currency shock should not be interpreted as a complete foreign-exchange risk model unless those exposures and their timing are represented explicitly.
-
-#### Dashboard and customer quotation output
-
-The dashboard consolidates selected-country or group-level metrics, product profitability status, fulfillment recommendations, and quotations requiring review.
-
-The customer price-list output is designed to expose product identifiers, descriptions, order quantities, price tiers, and commercial notes while excluding internal FOB costs, import duties, operating cost rates, and internal margin indicators.
-
-</details>
-
-</details>
-
-<details>
-<summary><strong>Validation Rules</strong></summary>
-
-The following checks define the minimum controls required for a dependable implementation. Some are explicitly specified in the source; others are recommended safeguards for validating the stated calculation logic. A recommended safeguard should not be treated as an already implemented workbook feature until verified.
-
-| Field or control | Validation rule | Required error behavior |
-|---|---|---|
-| `SKU_Code` | Must be populated and unique in the product master. | Flag duplicates and prevent ambiguous SKU lookups. |
-| `Country_Code` | Must match an approved country code: `GT`, `SV`, `HN`, or `NI`. | Flag invalid or unmatched codes. |
-| `Units_Per_Carton` | Must be a positive integer. | Reject or flag zero, negative, or fractional quantities. |
-| `Unit_CBM` | Must be greater than zero for volume-based freight allocation. | Flag missing or non-positive values; do not treat zero capacity as a valid loading result. |
-| `Unit_Weight_KG` | Must be non-negative and consistent with the product specification. | Flag missing or invalid weight data before weight-based cost allocation. |
-| `Supplier_FOB_USD` | Must be a valid non-negative purchase price in the stated currency. | Flag missing or negative values; verify currency consistency. |
-| `FX_Rate_to_USD` | Must be positive and use the convention of local currency units per USD. | Flag missing, zero, or negative rates; do not silently accept an invalid conversion. |
-| `Import_Duty_Rate` and `VAT_Rate` | Must be valid percentage inputs supported by current country-specific assumptions. | Flag out-of-range or unverified inputs; require review of statutory treatment. |
-| `VAT_Recoverable` | Must be an explicit Boolean value consistent with the applicable tax treatment. | Flag missing or inconsistent tax configuration. |
-| `Annual WACC` and local borrowing rates | Must be valid rates consistent with the intended financing calculation. | Flag invalid rates and verify that the correct rate is used for the relevant exposure. |
-| Target and floor margins | Must be below 100% for the specified price formulas. | Do not calculate a misleading price when the denominator is zero or negative. |
-| `Order_Units` | Must be a positive quantity for a valid quotation. | Flag zero or negative order quantities. |
-| `Terms_Days` | Must be one of the supported payment-term values: 0, 30, 60, or 90 days, unless the model is deliberately extended. | Flag unsupported terms or route them to an explicitly defined rule. |
-| `Delivery_Method` | Must match the supported values, such as `Delivered` or `ExWorks`. | Flag unrecognized delivery terms rather than assuming a default route. |
-| `Active_Demand_Qty` | Must be consistent with the selected scenario and the base-demand input. | Flag missing scenario values and invalid demand quantities. |
-| Supplier MOQ and carton constraints | Suggested PO quantities must respect applicable minimums and packaging multiples. | Flag quantities that cannot satisfy the supplier's purchasing constraints. |
-| Price and margin outputs | Must be based on matched country/SKU keys and valid cost data. | Flag missing matches; a zero returned by a lookup must not silently be treated as a verified cost. |
-| `Net_Effective_Price_USD` | Must be positive before margin calculations. | Flag non-positive prices and avoid reporting a fabricated margin. |
-| Discount approval | Actual discount and contribution margin must be checked against the configured policy thresholds. | Flag transactions below the floor or exceeding the approval threshold. |
-| Financial model | Revenue, COGS, expenses, EBIT, and working capital must follow consistent definitions without duplicate cost allocation. | Flag reconciliation differences for review. |
-| Dynamic-array outputs | Spill ranges must remain unobstructed. | Resolve `#SPILL!` by removing conflicting content or merged cells. |
-| Formula integrity | Calculated columns must remain formulas and extend when their Excel Tables expand. | Flag overwritten formulas or rows outside the intended table range. |
-| Customer price list | Must exclude internal procurement costs, duty details, operating cost rates, and internal margin measures. | Review the exported customer-facing output for unintended internal disclosure. |
-
-<details>
-<summary><strong>Model integrity checks</strong></summary>
-
-Before relying on the workbook, verify the following:
-
-1. All 29 assumed input fields identified in the implementation specification have a defined destination and a documented downstream dependency.
-2. All 24 key output fields have a defined calculation source and a clear business interpretation.
-3. Country/SKU composite keys return the intended records and do not produce ambiguous matches.
-4. Tax, currency, cost allocation, and margin definitions are consistent across the cost engines and financial model.
-5. The dashboard's alerts agree with the underlying pricing and approval calculations.
-6. The customer-facing quotation contains only the information intended for external distribution.
-7. The model has been recalculated and checked after material changes to assumptions or master data.
-
-The implementation specification describes the 29-input and 24-output cross-check as complete. That documented design assertion should be distinguished from independent verification of a finished workbook: actual formula integrity, numerical accuracy, and operational behavior require testing against the implemented file and representative test cases.
-
-</details>
-
-</details>
-
-</details>
-
-
-## The Business Logic & Methodology
-
-The engine treats cross-border distribution as a connected commercial system rather than a sequence of isolated markup calculations. The central principle is to evaluate the economics of the product, the customer transaction, the delivery arrangement, and the funding requirement together.
-
-- **Full-cost pricing:** Import costs and fulfillment expenses are evaluated before a selling-price recommendation is established. This reduces the risk of approving a transaction that looks profitable against supplier cost but fails to cover the cost of serving the customer.
-- **Contribution-margin boundaries:** Target and minimum margin requirements create a distinction between the preferred commercial outcome and the lowest acceptable transaction economics. Discount limits and approval rules help make exceptions explicit.
-- **Order economics:** Volume, payment terms, and delivery arrangements are assessed together. This makes the cost of concessions visible and supports minimum-order and delivery policies that reflect actual operating economics.
-- **Scenario and logistics comparison:** Alternative demand levels and fulfillment structures are evaluated against their cost implications. The resulting comparison helps identify when centralized distribution, local stocking, or direct shipment deserves further investigation.
-- **Profitability and liquidity analysis:** Country P&Ls are considered alongside inventory, receivables, payables, and financing exposure. This makes it easier to distinguish a profitable operating plan from one that may require more working capital than the business can fund.
-
-The commercial outcome is a repeatable decision process: establish validated assumptions, calculate delivered economics, apply pricing boundaries, test operational alternatives, and review the resulting profit and funding implications before approving a decision.
-
-## Other Tools in This Series
-
-Explore additional lightweight Excel and browser-based decision-support tools on the [HyVoid GitHub profile](https://github.com/HyVoid).
-
-- **[rolling-cashflow-forecast](https://github.com/HyVoid/rolling-cashflow-forecast)** — Why is cash always tight? — Forecast future liquidity under changing operational and financial assumptions.
-- **[Multi-Currency-Trade-Financial-Analyzer](https://github.com/HyVoid/Multi-Currency-Trade-Financial-Analyzer)** — Which trade flows are actually profitable after currency effects? — Measure multi-currency trade profitability across cross-border operations.
-- **[RTL_Loan_Sizer_Pricer](https://github.com/HyVoid/RTL_Loan_Sizer_Pricer)** — What financing structure is supportable under different borrower and collateral scenarios? — Compare lending scenarios using risk-adjusted financing assumptions.
-- **[Personal-Business-Dual-Track-Budget-Manager](https://github.com/HyVoid/Personal-Business-Dual-Track-Budget-Manager)** — Where is personal and business cash being mixed or misallocated? — Separate personal and business cash flows into independently tracked budget tracks.
-- **[Multifamily-Value-Add-Acquisition-Model](https://github.com/HyVoid/Multifamily-Value-Add-Acquisition-Model)** — Does this real estate acquisition still create equity value after renovation and operating assumptions? — Evaluate multifamily acquisition returns under renovation financing and operating scenarios.
-- **[Real-Estate-Valuation-all-in-one-calculator](https://github.com/HyVoid/Real-Estate-Valuation-all-in-one-calculator)** — What is a property worth under different valuation methods? — Calculate property value across multiple valuation methods with tax and capital expenditure modeling.
-- **[multi-entity-expense-allocation](https://github.com/HyVoid/multi-entity-expense-allocation)** — Are shared costs being allocated fairly across entities or are some assets overburdened while others escape their true cost exposure? — Distribute supplier invoices across multiple legal entities and operating assets using configurable allocation methodologies.
-- **[investment-pool-nav-excel-template](https://github.com/HyVoid/investment-pool-nav-excel-template)** — What is each participant actually owed based on their entry timing and current pool value? — Track investment pool ownership continuously using NAV-based unit accounting.
-- **[shopify-cash-flow-forecast-excel-toolkit](https://github.com/HyVoid/shopify-cash-flow-forecast-excel-toolkit)** — Which operational commitments will create a cash problem in the next twelve weeks? — Connect Shopify sales bank transactions advertising spend and inventory purchasing into a unified cash flow decision framework.
-- **[Revenue-Management-Decision-Engine](https://github.com/HyVoid/Revenue-Management-Decision-Engine)** — Has enough meaningful information changed to justify a pricing adjustment? — Govern pricing recommendations through configurable guard rails that prevent unnecessary revenue volatility.
-- **[amazon-wbr-sqp-analytics-template](https://github.com/HyVoid/amazon-wbr-sqp-analytics-template)** — What actually changed in the business this period and which products or keywords drove the change? — Transform Amazon Seller Central SQP and Sellerboard exports into standardized executive business reviews.
-- **[food-manufacturing-cost-calculator-excel](https://github.com/HyVoid/food-manufacturing-cost-calculator-excel)** — Which products are actually profitable after all manufacturing costs are allocated and which are destroying margin? — Allocate factory labor utilities overhead and material costs to every SKU for true unit manufacturing economics.
-- **[ecommerce-profit-calculator-excel](https://github.com/HyVoid/ecommerce-profit-calculator-excel)** — Which orders are actually profitable after all hidden costs and where is money leaking across channels and currencies? — Reconstruct true order-level profitability by reconciling sales payouts shipping costs payment fees and marketplace commissions across multi-channel e-commerce operations.
-- **[construction-job-costing-excel-template](https://github.com/HyVoid/construction-job-costing-excel-template)** — Which contractor projects and customers are actually profitable after all job costs? — Connect lead estimation, job execution, and actual cost tracking into a unified contractor profitability framework.
-- **[Flora-Pastry-Coffee-Shop-Operating-Control-System](https://github.com/HyVoid/Flora-Pastry-Coffee-Shop-Operating-Control-System)** — Is the shop genuinely profitable after all ingredient, labor, and operating costs? — Connect recipe costing, sales, inventory consumption, and operating expenses into a unified profitability and cash flow framework.
-- **[freight-forwarder-job-costing-excel](https://github.com/HyVoid/freight-forwarder-job-costing-excel)** — Which freight bookings are actually profitable after all costs, fees, and currency conversion? — Measure booking-level freight profitability by reconciling revenue, COGS, bank fees, and container costs across mixed-currency transactions.
-- **[cross-entity-logistics-console](https://github.com/HyVoid/cross-entity-logistics-console)** — Which containers and customers are actually profitable across customs and fleet operations? — Consolidate customs clearance and fleet execution data into a single container-level profitability view.
-- **[family-loan-tracker-excel](https://github.com/HyVoid/family-loan-tracker-excel)** — What is actually owed today after years of transfers and accrued interest? — Reconcile long-term fund transfers and interest accruals into a current outstanding balance.
-- **[3-statement-financial-model-excel](https://github.com/HyVoid/3-statement-financial-model-excel)** — What will our financial statements look like under different operating and financing scenarios? — Forecast integrated financial statements by linking revenue, expenses, working capital, and debt into a unified model.
-- **[assisted-living-cost-allocation-excel](https://github.com/HyVoid/assisted-living-cost-allocation-excel)** — How much of each building's reported margin is actually generated by that building versus by the way corporate costs were allocated? — Allocate shared expenses across operating units while preserving source transactions and reconciling unit-level results to company totals.
-- **[real-estate-development-feasibility-excel](https://github.com/HyVoid/real-estate-development-feasibility-excel)** — At what maximum land acquisition price does this development project become a bankable investment? — Evaluate residential development opportunities by screening land comparables, estimating construction costs, and calculating profit-on-cost thresholds.
-- **[uk-residential-costing-software](https://github.com/HyVoid/uk-residential-costing-software)** — Will this construction project actually hit its target margin once site logistics, waste factors, and trade rate changes are accounted for? — Separate physical building quantities from volatile trade rates and site preliminaries to cascade commercial markups across tender budgets and client quotations.
-- **[custom-label-pricing-calculator](https://github.com/HyVoid/custom-label-pricing-calculator)** — What should we charge for a custom label order at each quantity tier to stay competitive and profitable? — Calculate parametric label pricing by modeling substrate square-inch costs, setup charges, and quantity-tier discount breaks against competitor benchmarks.
-- **[landed-cost-calculator-retail-deduction-excel](https://github.com/HyVoid/landed-cost-calculator-retail-deduction-excel)** — What is the true net margin on each SKU once actual landed costs and retailer deductions are accounted for? — Reconcile PO-estimated landed costs against actual freight, duty, FX, and drayage charges while auditing retailer remittance deductions to expose SKU-level net margin.
-- **[saas-finance-mrr-burn-rate-excel](https://github.com/HyVoid/saas-finance-mrr-burn-rate-excel)** — Can we make this week's hiring, marketing, and vendor commitments without running out of cash before the books close? — Track weekly cash burn pacing, MRR/ARR waterfall variance, retention metrics, and payroll costs against budget before month-end close.
-- **[startup-financial-model-excel](https://github.com/HyVoid/startup-financial-model-excel)** — Will our growth plan run out of cash before cohort monetization catches up? — Forecast multi-year cash burn, runway, unit economics, and fundraising dilution from bottom-up cohort and headcount assumptions.
-- **[shopify-pnl-reconciliation-excel](https://github.com/HyVoid/shopify-pnl-reconciliation-excel)** — Is each Shopify storefront actually profitable once true SKU-level costs, shared expenses, and bank charges are reconciled? — Reconcile multi-store Shopify sales exports against SKU-level COGS, allocated multi-currency OPEX, and bank statements to produce a trustworthy monthly P&L.
-- **[travel-agency-accounting-excel-template](https://github.com/HyVoid/travel-agency-accounting-excel-template)** — Which tour bookings actually generate net profit and positive cash flow after supplier costs and B2B collections? — Calculate per-booking tour job costs, gross margins, AR/AP settlement, and operating cash flow across multiple currencies.
+---
 
 ## License
 
-This project is distributed under the **Apache License 2.0**. See the [`LICENSE`](LICENSE) file for the full license terms.
+The files in this repository are licensed under the **Apache License 2.0**.
+
+See the [LICENSE](LICENSE) file for the complete license text. You are free to use, modify, and distribute repository materials covered by this license in accordance with its terms. If packaged Excel deliverables downloaded via external store listings specify additional or separate terms, refer to the license documentation included with that package.
+
+---
+
+## Stay Connected with Theseus Workshop
+
+This workbook is part of a wider collection of practical tools for recurring business decisions. **Theseus Workshop** turns established business and industry logic into straightforward Excel tools that everyday operators can use—without unnecessary software complexity.
+
+If you would like to hear about new tools, practical workflow ideas, and updates from our work, you are welcome to follow along *(completely optional)*:
+
+1. **Browse all toolkits:** [Theseus Workshop](https://theseusworkshop.com)
+2. **Read the Journal:** [learn the magic here](https://blog.theseusworkshop.com/)
+3. **subscribe to our latest updates:** [let's see what's cool next](https://theseusworkshop.com/subscribe)
+
+Thank you again for being part of **Theseus Workshop**. We hope this workbook makes your cross-border pricing and profitability planning clearer, smoother, and more rewarding.
