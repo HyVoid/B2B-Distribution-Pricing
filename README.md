@@ -246,7 +246,7 @@ The reference `03_Country Master` models four Central American markets using the
 
 ### Browser Trial Architecture vs. Excel Workbook
 
-The GitHub Pages trial (`https://hyvoid.github.io/b2b-pricing-landed-cost-excel-model/`) provides a client-side interactive walkthrough of the core landed-cost and B2B margin logic. It does not replicate the 16-worksheet Excel architecture, `tbl_` structured multi-country tables, `09_Pricing Matrix` approval governance, `11_Logistics Scenarios` crossover analysis, `13_Financial Model` NWC/financing-gap checks, `14_Sensitivity` stress matrices, or sanitized `16_Customer Price Lists`.
+The GitHub Pages trial (`https://hyvoid.github.io/B2B-Distribution-Pricing/`) provides a client-side interactive walkthrough of the core landed-cost and B2B margin logic. It does not replicate the 16-worksheet Excel architecture, `tbl_` structured multi-country tables, `09_Pricing Matrix` approval governance, `11_Logistics Scenarios` crossover analysis, `13_Financial Model` NWC/financing-gap checks, `14_Sensitivity` stress matrices, or sanitized `16_Customer Price Lists`.
 
 ### Illustrative Worked Example
 
@@ -380,7 +380,7 @@ This product is maintained and improved through practical use and user feedback.
 
 - **Questions & workflow fit:** [Ask about SKU landed-cost build-up, import duties and logistics allocation, price waterfalls, floor prices, customer cost-to-serve, MOQ, payment-term financing, fulfillment models, FX sensitivity, or country P&Ls](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/questions)
 - **Ideas & improvements:** [Suggest additional landed-cost components, concession types, pricing guardrails, or profitability views](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/ideas)
-- **Report a bug or technical issue:** [Open the b2b-pricing-landed-cost-excel-model issue form](https://github.com/HyVoid/b2b-pricing-landed-cost-excel-model/issues/new?template=bug-report.yml) *(include the smallest reproducible example, Excel version, affected worksheet and input field, expected vs. actual result, and specify whether the issue occurred in the browser demo or Excel workbook)*
+- **Report a bug or technical issue:** [Open the b2b-pricing-landed-cost-excel-model issue form](https://github.com/HyVoid/B2B-Distribution-Pricing/issues/new?template=bug-report.yml) *(include the smallest reproducible example, Excel version, affected worksheet and input field, expected vs. actual result, and specify whether the issue occurred in the browser demo or Excel workbook)*
 - **Product updates & changelog:** [Follow product updates](https://github.com/HyVoid/business-decision-toolbox/discussions/categories/product-updates)
 
 *Privacy & data handling reminder: Share synthetic or adequately de-identified examples only. Do not publish raw workbooks, supplier quotations, customer price lists, customer identities, customs declarations, commercial contracts, bank data, tax identifiers, or proprietary country-level margins in public GitHub issues or discussions. Use fictional SKUs, countries, rates, and deal figures. For browser-based tools, do not infer data storage, transmission, or retention behavior from the user interface alone—use synthetic data whenever uncertain.*
